@@ -1,0 +1,150 @@
+import pytest
+import sys
+import os
+
+# Добавляем путь к src для импорта калькулятора
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
+
+from calculator import Calculator
+
+
+class TestCalculatorPositive:
+    """Позитивные тесты для калькулятора"""
+    
+    def setup_method(self):
+        """Инициализация перед каждым тестом"""
+        self.calc = Calculator()
+    
+    def test_add_positive_numbers(self):
+        """Тест сложения положительных чисел"""
+        result = self.calc.add(5, 3)
+        assert result == 8, f"Ожидалось 8, получено {result}"
+        print("Сложение положительных чисел: 5 + 3 = 8")
+    
+    def test_subtract_positive_numbers(self):
+        """Тест вычитания положительных чисел"""
+        result = self.calc.subtract(10, 4)
+        assert result == 6, f"Ожидалось 6, получено {result}"
+        print("Вычитание положительных чисел: 10 - 4 = 6")
+    
+    def test_multiply_positive_numbers(self):
+        """Тест умножения положительных чисел"""
+        result = self.calc.multiply(7, 6)
+        assert result == 42, f"Ожидалось 42, получено {result}"
+        print("Умножение положительных чисел: 7 * 6 = 42")
+    
+    def test_divide_positive_numbers(self):
+        """Тест деления положительных чисел"""
+        result = self.calc.divide(15, 3)
+        assert result == 5, f"Ожидалось 5, получено {result}"
+        print("Деление положительных чисел: 15 / 3 = 5")
+    
+    def test_power_positive_numbers(self):
+        """Тест возведения в степень"""
+        result = self.calc.power(2, 3)
+        assert result == 8, f"Ожидалось 8, получено {result}"
+        print("Возведение в степень: 2^3 = 8")
+    
+    def test_square_root_positive_number(self):
+        """Тест извлечения квадратного корня"""
+        result = self.calc.square_root(16)
+        assert result == 4, f"Ожидалось 4, получено {result}"
+        print("Квадратный корень: √16 = 4")
+    
+    def test_percentage_calculation(self):
+        """Тест вычисления процента"""
+        result = self.calc.percentage(200, 15)
+        assert result == 30, f"Ожидалось 30, получено {result}"
+        print("Вычисление процента: 15% от 200 = 30")
+    
+    def test_factorial_positive_number(self):
+        """Тест вычисления факториала"""
+        result = self.calc.factorial(5)
+        assert result == 120, f"Ожидалось 120, получено {result}"
+        print("Факториал: 5! = 120")
+    
+    def test_modulus_positive_numbers(self):
+        """Тест вычисления остатка от деления"""
+        result = self.calc.modulus(10, 3)
+        assert result == 1, f"Ожидалось 1, получено {result}"
+        print("Остаток от деления: 10 % 3 = 1")
+    
+    def test_average_positive_numbers(self):
+        """Тест вычисления среднего арифметического"""
+        result = self.calc.average([2, 4, 6, 8, 10])
+        assert result == 6, f"Ожидалось 6, получено {result}"
+        print("Среднее арифметическое: (2+4+6+8+10)/5 = 6")
+    
+    def test_add_decimal_numbers(self):
+        """Тест сложения десятичных чисел"""
+        result = self.calc.add(2.5, 3.7)
+        assert result == pytest.approx(6.2), f"Ожидалось 6.2, получено {result}"
+        print("Сложение десятичных чисел: 2.5 + 3.7 = 6.2")
+    
+    def test_divide_decimal_numbers(self):
+        """Тест деления десятичных чисел"""
+        result = self.calc.divide(7.5, 2.5)
+        assert result == 3, f"Ожидалось 3, получено {result}"
+        print("Деление десятичных чисел: 7.5 / 2.5 = 3")
+    
+    def test_power_with_fractional_exponent(self):
+        """Тест возведения в дробную степень"""
+        result = self.calc.power(4, 0.5)
+        assert result == 2, f"Ожидалось 2, получено {result}"
+        print("Возведение в дробную степень: 4^0.5 = 2")
+    
+    def test_factorial_zero(self):
+        """Тест факториала нуля"""
+        result = self.calc.factorial(0)
+        assert result == 1, f"Ожидалось 1, получено {result}"
+        print("Факториал нуля: 0! = 1")
+
+
+def run_all_positive_tests():
+    """Запуск всех позитивных тестов"""
+    print("ЗАПУСК ПОЗИТИВНЫХ ТЕСТОВ КАЛЬКУЛЯТОРА")
+    print("=" * 50)
+    
+    test_class = TestCalculatorPositive()
+    tests = [
+        ("Сложение положительных чисел", test_class.test_add_positive_numbers),
+        ("Вычитание положительных чисел", test_class.test_subtract_positive_numbers),
+        ("Умножение положительных чисел", test_class.test_multiply_positive_numbers),
+        ("Деление положительных чисел", test_class.test_divide_positive_numbers),
+        ("Возведение в степень", test_class.test_power_positive_numbers),
+        ("Квадратный корень", test_class.test_square_root_positive_number),
+        ("Вычисление процента", test_class.test_percentage_calculation),
+        ("Факториал", test_class.test_factorial_positive_number),
+        ("Остаток от деления", test_class.test_modulus_positive_numbers),
+        ("Среднее арифметическое", test_class.test_average_positive_numbers),
+        ("Сложение десятичных чисел", test_class.test_add_decimal_numbers),
+        ("Деление десятичных чисел", test_class.test_divide_decimal_numbers),
+        ("Дробная степень", test_class.test_power_with_fractional_exponent),
+        ("Факториал нуля", test_class.test_factorial_zero),
+    ]
+    
+    passed = 0
+    failed = 0
+    
+    for test_name, test_method in tests:
+        try:
+            test_class.setup_method()
+            print(f"\n{test_name}")
+            test_method()
+            passed += 1
+            print("УСПЕХ")
+        except Exception as e:
+            failed += 1
+            print(f"ПРОВАЛ: {e}")
+    
+    print("\n" + "=" * 50)
+    print(f"ИТОГ: {passed} пройдено, {failed} провалено")
+    
+    if failed == 0:
+        print("ВСЕ ПОЗИТИВНЫЕ ТЕСТЫ УСПЕШНО ПРОЙДЕНЫ!")
+    else:
+        print("НЕКОТОРЫЕ ТЕСТЫ ПРОВАЛЕНЫ!")
+
+
+if __name__ == "__main__":
+    run_all_positive_tests()
